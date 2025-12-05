@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Gatos y Perros</title>
+    <style>
+        body {font-family: Arial, sans-serif; background: #f4f4f4; margin:0; padding:50px; text-align:center;}
+        .container {max-width: 600px; margin: auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);}
+        h1 {color: #2c3e50;}
+        input[type="file"] {margin: 20px 0;}
+        button {padding: 12px 40px; font-size: 18px; background: #3498db; color: white; border: none; border-radius: 10px; cursor: pointer;}
+        button:hover {background: #2980b9;}
+        .result {margin-top: 30px; font-size: 32px; font-weight: bold;}
+        .gato {color: #e74c3c;}
+        .perro {color: #3498db;}
+        img {max-width: 100%; margin-top: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Es Gato o Perro?</h1>
+        <p>Sube una foto y te digo al instante</p>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br><br>
+            <button type="submit">Clasificar</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                ¡Es un <span class="{% if prediction == 'Gato' %}gato{% else %}perro{% endif %}">
+                    {{ prediction.upper() }}
+                </span>!
+            </div>
+            {% if img_path %}
+                <img src="/{{ img_path }}" alt="Imagen subida">
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
